@@ -99,16 +99,13 @@ tile-table {
     }
 
     /*
-     * Cells hold to one line, so every row stands a line high, and a value outgrowing its cell is clipped with an
-     * ellipsis rather than wrapped onto the lines below.
+     * Cells hold to one line, so every row stands a line high, and a value outgrowing its cell is cut short with an
+     * ellipsis rather than wrapped onto the lines below, through the data-clipped attribute of the design system,
+     * which the markup sets. The cut falls at the edge of the cell, which has the next one hard against it.
      */
 
     & th,
     & td {
-
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
 
         /* Values set at the end of their cells line up figures by their last digit, in digits of equal width. */
 
@@ -142,9 +139,6 @@ tile-table {
             display: block;
             position: sticky;
             top: calc(1lh + 3 * var(--skin--spacing-050) + var(--skin--border-width));
-
-            overflow: hidden;
-            text-overflow: ellipsis;
 
         }
 

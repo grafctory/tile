@@ -77,9 +77,6 @@ tile-range {
             align-self: baseline;
             block-size: var(--skin--scaling-150);
             align-content: center;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
         }
 
         /* The controls are set as one item of the row, side by side with no gap, as in the other facets. */

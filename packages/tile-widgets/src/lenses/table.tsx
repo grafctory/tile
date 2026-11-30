@@ -199,7 +199,7 @@ export function Table<S extends Lazy<ResourceShape>, P extends Collections<S>, T
 
 						{entries.map(([header, { sort: expression, align }]) =>
 
-							<th key={header} scope="col" class={classes({ end: align === "end" })}
+							<th key={header} scope="col" class={classes({ end: align === "end" })} data-clipped
 								aria-sort={expression === undefined ? undefined : announced(order, expression)}
 							>
 
@@ -217,7 +217,7 @@ export function Table<S extends Lazy<ResourceShape>, P extends Collections<S>, T
 							</th>
 						)}
 
-						<th><button type="button" title={"Reset Sort Order"} disabled={!reset} onClick={reset}>
+						<th data-clipped><button type="button" title={"Reset Sort Order"} disabled={!reset} onClick={reset}>
 							<ChevronsUpDownIcon/>
 						</button></th>
 
@@ -230,13 +230,13 @@ export function Table<S extends Lazy<ResourceShape>, P extends Collections<S>, T
 
 						{entries.map(([header, { align }], index) => opt(spans[index], span => span === 0 ? undefined
 							: <td key={header} title={text(values[index])} rowSpan={span > 1 ? span : undefined}
-								class={classes({ end: align === "end" })}
+								class={classes({ end: align === "end" })} data-clipped
 							>
-								{span > 1 ? <span>{values[index]}</span> : values[index]}
+								{span > 1 ? <span data-clipped>{values[index]}</span> : values[index]}
 							</td>
 						))}
 
-						<td>{link && opt(identifier(item), id => <a href={id} title={"Open"}>
+						<td data-clipped>{link && opt(identifier(item), id => <a href={id} title={"Open"}>
 							<ChevronRightIcon aria-label={"Open"}/>
 						</a>)}</td>
 

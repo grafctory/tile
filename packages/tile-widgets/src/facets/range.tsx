@@ -197,7 +197,7 @@ export function Range({
 
 			<Configure configuring={configuring} glyph={<Glyph/>} onToggle={configure}/>
 
-			<span id={`${id}-name`}>{name}</span>
+			<span id={`${id}-name`} data-clipped>{name}</span>
 
 			<span>
 

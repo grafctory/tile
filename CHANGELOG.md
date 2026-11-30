@@ -15,6 +15,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `@grafctory/tile-widgets` - the widgets read `@grafctory/skin` 0.4, whose `data-clipped` attribute the table cells
   and the range facet name cut their text short with, so an app installs that line beside them
 
+- `@grafctory/tile` and `@grafctory/tile-widgets` - both packages now take `@grafctory/clay` 0.6 as their peer, where
+  they took 0.5 before. An app moves its own `@grafctory/clay` install to that line, which it would otherwise end up
+  holding twice
+
 ## [0.11.1](https://github.com/grafctory/tile/compare/v0.11.0...v0.11.1) - 2026-11-27
 
 ### Fixed

@@ -116,7 +116,7 @@ export function Page({
 
 	return <Tool
 
-		meta={<Button
+		mark={<Button
 			icon={<span class="brand">@grafctory/<strong>tile</strong></span>}
 			look="subtle"
 			name="@grafctory/tile"

@@ -1,6 +1,6 @@
 {
   "name": "@grafctory/tile-charts",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Preact linked data charts for @grafctory/tile.",
   "keywords": [
     "typescript",

@@ -29,7 +29,7 @@ import { useModel } from "@grafctory/clay/model";
 import { isObject, type Lazy, opt, type Optional } from "@grafctory/core";
 import { createRelay, type Relay } from "@grafctory/core/relay";
 import { immutable } from "@grafctory/core/values";
-import type { Problem } from "@grafctory/http/success";
+import type { Problem } from "@grafctory/http/reject";
 import type { Criteria, Expression, Template } from "@grafctory/qest/model";
 import { isLiteral, type Literal } from "@grafctory/qest/state";
 import type { Collection, Collections } from "./collection.core.js";

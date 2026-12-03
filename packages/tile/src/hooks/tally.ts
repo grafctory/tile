@@ -31,7 +31,7 @@ import { error, isArray, isNumber, isObject, isString, type Lazy, opt, type Opti
 import { ascending, by } from "@grafctory/core/order";
 import { createRelay, type Option as Outcome, type Relay } from "@grafctory/core/relay";
 import { equals, immutable } from "@grafctory/core/values";
-import type { Problem } from "@grafctory/http/success";
+import type { Problem } from "@grafctory/http/reject";
 import {
 	type Criteria,
 	decodeProbe,

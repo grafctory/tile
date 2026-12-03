@@ -27,7 +27,7 @@ import type { ResourceShape } from "@grafctory/blue/resource";
 import { items } from "@grafctory/blue/value";
 import { isNumber, isObject, type Lazy, opt } from "@grafctory/core";
 import { createRelay, type Relay } from "@grafctory/core/relay";
-import type { Problem } from "@grafctory/http/success";
+import type { Problem } from "@grafctory/http/reject";
 import type { Template } from "@grafctory/qest/model";
 import type { Collection, Collections } from "./collection.core.js";
 import { useEntry } from "../index.core.js";

@@ -34,7 +34,7 @@ import { createState } from "@grafctory/core/state";
 import { type IRI, isIRI, resolve } from "@grafctory/core/resource";
 import { equals, immutable } from "@grafctory/core/values";
 import { NotFound } from "@grafctory/http";
-import { type Problem, toProblem } from "@grafctory/http/success";
+import { type Problem, toProblem } from "@grafctory/http/reject";
 import type { Store, StoreClient } from "@grafctory/keep";
 import { decodeProbe, isBinding, isSelector, type Probe } from "@grafctory/qest/model";
 import type { Reference } from "@grafctory/qest/state";

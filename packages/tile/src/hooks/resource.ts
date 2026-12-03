@@ -28,7 +28,7 @@ import type { Draft, Match, Model } from "@grafctory/blue/value";
 import type { Lazy } from "@grafctory/core";
 import { createRelay, type Relay } from "@grafctory/core/relay";
 import { getIRIParent, type IRI } from "@grafctory/core/resource";
-import type { Problem } from "@grafctory/http/success";
+import type { Problem } from "@grafctory/http/reject";
 import type { Reference } from "@grafctory/qest/state";
 import { resolveTarget, useEntry } from "../index.core.js";
 import { useStore } from "../index.js";

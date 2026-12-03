@@ -30,7 +30,7 @@ import { type Lazy, opt, type Optional } from "@grafctory/core";
 import { createRelay, type Option, type Relay } from "@grafctory/core/relay";
 import { equals, immutable } from "@grafctory/core/values";
 import { useEffect, useState } from "preact/hooks";
-import type { Problem } from "@grafctory/http/success";
+import type { Problem } from "@grafctory/http/reject";
 import type { Template } from "@grafctory/qest/model";
 import type { Collection, Collections } from "./collection.core.js";
 import { useEntry } from "../index.core.js";

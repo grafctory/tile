@@ -363,7 +363,11 @@ export function useTally<S extends Lazy<ResourceShape>, P extends Collections<S>
 
 			lookup: () => Promise
 				.all(batches().map(batch => retrieve({ ...slot, ...batch })))
-				.then(rows => rows.every(rows => rows !== undefined) ? { slot, selected, rows: rows.flat() } : undefined),
+				.then(rows => rows.every(rows => rows !== undefined) ? {
+					slot,
+					selected,
+					rows: rows.flat()
+				} : undefined),
 
 			modify: () => ({})
 

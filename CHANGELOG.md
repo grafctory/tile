@@ -10,6 +10,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.13.0](https://github.com/grafctory/tile/compare/v0.12.0...HEAD)
 
+### Changed
+
+- **Breaking**: Upgrade `@grafctory/http` to `^0.8.0`, `@grafctory/keep` to `^0.16.0` and `@grafctory/clay` to
+  `^0.8.0`; projects using them alongside these packages raise their own ranges as well, so that each is shared as a
+  single copy
+
 ## [0.12.0](https://github.com/grafctory/tile/compare/v0.11.1...v0.12.0) - 2026-11-30
 
 ### Changed

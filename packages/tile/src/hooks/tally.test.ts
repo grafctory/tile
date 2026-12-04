@@ -313,7 +313,11 @@ describe("useTally()", () => {
 
 			const lookup = options([]);
 
-			mount(backend(lookup), { criteria: { "?topic": ["https://example.com/t1"] }, expression: "topic", label: "name" });
+			mount(backend(lookup), {
+				criteria: { "?topic": ["https://example.com/t1"] },
+				expression: "topic",
+				label: "name"
+			});
 
 			await vi.waitFor(() => expect(models(lookup)).toContainEqual({
 				members: expect.objectContaining({ "+topic": ["https://example.com/t1"] })
@@ -460,7 +464,10 @@ describe("useTally()", () => {
 		it("should list the selected options first, then the others, those the other criteria let through first", async () => {
 
 			const { options: binding } = mount(backend(options(
-				[{ value: "a", count: 9 }, { value: "b", count: 8 }, { value: "c", count: 7 }, { value: "d", count: 6 }],
+				[{ value: "a", count: 9 }, { value: "b", count: 8 }, { value: "c", count: 7 }, {
+					value: "d",
+					count: 6
+				}],
 				[{ value: "b", count: 5 }, { value: "c", count: 2 }]
 			)), { criteria: { "?region": ["r1"], "?category": ["a", "b"] } });
 
@@ -476,7 +483,10 @@ describe("useTally()", () => {
 		it("should order the literal options the other criteria leave out by value, the unvalued option first", async () => {
 
 			const { options: binding } = mount(backend(options(
-				[{ value: "d", count: 9 }, { value: "c", count: 8 }, { count: 7 }, { value: "a", count: 6 }, { value: "b", count: 5 }],
+				[{ value: "d", count: 9 }, { value: "c", count: 8 }, { count: 7 }, {
+					value: "a",
+					count: 6
+				}, { value: "b", count: 5 }],
 				[{ value: "b", count: 3 }]
 			)), { criteria: { "?region": ["r1"], "?category": ["d", "c"] } });
 
@@ -689,7 +699,12 @@ describe("useTally()", () => {
 			await act(async () => binding()({ ready: ({ clear }) => clear() }));
 
 			await vi.waitFor(() => expect(collection().query).toEqual({ "?region": ["r1"] }));
-			await vi.waitFor(() => expect(binding()({ ready: ({ keywords, offset }) => [keywords, offset] })).toEqual(["", 0]));
+			await vi.waitFor(() => expect(binding()({
+				ready: ({
+					keywords,
+					offset
+				}) => [keywords, offset]
+			})).toEqual(["", 0]));
 
 		});
 

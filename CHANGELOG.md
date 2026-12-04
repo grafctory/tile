@@ -10,6 +10,16 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.14.0](https://github.com/grafctory/tile/compare/v0.13.0...HEAD)
 
+### Changed
+
+- **Breaking**: Upgrade `@grafctory/blue` to `^0.17.0`, `@grafctory/clay` to `^0.9.0`, `@grafctory/core` to `^0.15.0`,
+  `@grafctory/http` to `^0.9.0`, `@grafctory/keep` and `@grafctory/keep-rest` to `^0.17.0` and `@grafctory/qest` to
+  `^0.16.0`; projects using Blue, Clay, Core, HTTP, Keep or QEST alongside these packages raise their own
+  dependencies to match, so that every package shares a single copy of each of them
+- **Breaking**: `@grafctory/tile` `Store` builds its default REST store with the retrieval scope Keep 0.17 closes by
+  default, so that store refuses the collections, counts and tallies the hooks ask for. Pass a `factory` opening the
+  scope the service grants, as in `fetch => createRESTStore({ fetch, scope: { depth: 2, limit: 100, stats: true } })`
+
 ## [0.13.0](https://github.com/grafctory/tile/compare/v0.12.0...v0.13.0) - 2026-12-03
 
 ### Changed

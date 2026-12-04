@@ -61,9 +61,9 @@ describe("toType()", () => {
 
 	it("should pick structured types", async () => {
 
-		const Term = resource({ id: id(), label: optional(dictionary()) });
+		const Term = resource({ id: id(), label: optional(dictionary(strings.text())) });
 
-		expect(toType(dictionary())).toBe(text);
+		expect(toType(dictionary(strings.text()))).toBe(text);
 		expect(toType(link(Term))).toBe(reference);
 		expect(toType(Term)).toBe(reference);
 

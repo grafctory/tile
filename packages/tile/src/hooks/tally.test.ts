@@ -18,7 +18,7 @@ import { dictionary } from "@grafctory/blue/dictionary";
 import { number } from "@grafctory/blue/number";
 import { reference } from "@grafctory/blue/reference";
 import { id, multiple, optional, required, resource } from "@grafctory/blue/resource";
-import { string } from "@grafctory/blue/string";
+import { string, text } from "@grafctory/blue/string";
 import { union } from "@grafctory/blue/union";
 import { isNumber } from "@grafctory/core";
 import type { Relay } from "@grafctory/core/relay";
@@ -132,7 +132,7 @@ describe("useTally()", () => {
 	const Topic = resource({
 		id: id(),
 		name: required(string()),
-		title: required(dictionary()),
+		title: required(dictionary(text())),
 		alias: optional(string()),
 		tags: multiple(string()),
 		rank: optional(number())

@@ -1,6 +1,6 @@
 {
   "name": "@grafctory/tile-widgets",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "Preact linked data widgets for @grafctory/tile.",
   "keywords": [
     "typescript",
@@ -127,7 +127,7 @@
   "devDependencies": {
     "@grafctory/clay": "^0.8.0",
     "@grafctory/keep": "^0.16.0",
-    "@grafctory/tile": "^0.13.0",
+    "@grafctory/tile": "^0.14.0",
     "happy-dom": "^21.0.4",
     "lucide-preact": "^1.47.0",
     "preact": "^10.29.8",
@@ -137,7 +137,7 @@
   },
   "peerDependencies": {
     "@grafctory/clay": "^0.8.0",
-    "@grafctory/tile": "^0.13.0",
+    "@grafctory/tile": "^0.14.0",
     "lucide-preact": "^1.47.0",
     "preact": "^10.27.2"
   }

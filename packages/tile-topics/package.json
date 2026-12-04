@@ -1,6 +1,6 @@
 {
   "name": "@grafctory/tile-topics",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "Preact SKOS topic widgets for @grafctory/tile.",
   "keywords": [
     "typescript",

@@ -43,11 +43,16 @@ import { useEffect, useState } from "preact/hooks";
  *
  * The criteria are read as the component mounts, from the first place holding them:
  *
+ * - an explicit empty query, as when the page is reached through a link carrying a bare `?`, which asks for no criteria
+ *   and so overrides the criteria the session holds for the history entry and for the route
  * - the location query, as when the page is reloaded, reached through a link carrying the criteria, or reached again
  *   through the history, whose entry for the page keeps the query last written there
  * - the criteria last written for the history entry in the session, as when the page is reached again through the
  *   history after its criteria were emptied, so the entry comes back as the reader left it
  * - the criteria last written for the route in the session, as when the page is reached through a plain link
+ *
+ * A link meant to show the whole collection, such as a total count linking to its catalogue, thus points to the route
+ * with a bare `?`. The criteria it clears stay cleared for the rest of the session.
  *
  * Criteria are kept for each history entry only on browsers supporting the
  * [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API): elsewhere, an entry reached
@@ -77,12 +82,16 @@ export function useQuery(): [Criteria, (criteria: Criteria) => void] {
 
 
 	function update(criteria: Criteria): void {
+
 		write(criteria);
 		setQuery(criteria);
+
 	}
 
 	function read(): Criteria {
-		return decode(location.search.substring(1))
+		return !location.search && location.href.split("#")[0].includes("?") // a bare ? leaves location.search empty
+			? {}
+			: decode(location.search.substring(1))
 			?? decode(keys.map(key => sessionStorage.getItem(key)).find(isString) ?? "") // empty criteria shadow the route too
 			?? {};
 	}

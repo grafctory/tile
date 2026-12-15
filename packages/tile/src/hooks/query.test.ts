@@ -43,6 +43,7 @@ describe("useQuery()", () => {
 		act(() => render(createElement(Router, { children: createElement(Probe, {}) }), document.body));
 
 		return () => queries.mock.lastCall![0]; // test harness: Probe has rendered at least once
+
 	}
 
 
@@ -62,7 +63,25 @@ describe("useQuery()", () => {
 			expect(mount()()[0]).toEqual({});
 		});
 
-		it("should read the criteria from the location query first", async () => {
+		it("should read empty criteria on an explicit empty query, whatever the session holds for the route", async () => {
+
+			history.replaceState(null, "", `${route}?`);
+			sessionStorage.setItem(key, "~label=%22session%22");
+
+			expect(mount()()[0]).toEqual({});
+
+		});
+
+		it("should not read a query mark in the hash as an explicit empty query", async () => {
+
+			history.replaceState(null, "", `${route}#top?`);
+			sessionStorage.setItem(key, "~label=%22session%22");
+
+			expect(mount()()[0]).toEqual({ "~label": "session" });
+
+		});
+
+		it("should read the criteria from the location query before the session", async () => {
 
 			history.replaceState(null, "", `${route}?~label=%22query%22`);
 			sessionStorage.setItem(key, "~label=%22session%22");
@@ -103,6 +122,27 @@ describe("useQuery()", () => {
 			mount();
 
 			expect(location.search).toBe("?~label=session");
+
+		});
+
+		it("should drop the bare query mark of an explicit empty query, the path and the hash in place", async () => {
+
+			history.replaceState(null, "", `${route}?#top`);
+
+			mount();
+
+			expect(location.href).toBe(`${location.origin}${route}#top`);
+
+		});
+
+		it("should keep the empty criteria of an explicit empty query in the session, under the route", async () => {
+
+			history.replaceState(null, "", `${route}?`);
+			sessionStorage.setItem(key, "~label=%22session%22");
+
+			mount();
+
+			expect(sessionStorage.getItem(key)).toBe("");
 
 		});
 
@@ -196,6 +236,25 @@ describe("useQuery()", () => {
 		});
 
 
+		it("should read empty criteria on an explicit empty query, whatever the session holds for the entry", async () => {
+
+			history.replaceState(null, "", `${route}?`);
+			sessionStorage.setItem("entry#query", "~label=%22entry%22");
+			sessionStorage.setItem(key, "~label=%22session%22");
+
+			expect(mount()()[0]).toEqual({});
+
+		});
+
+		it("should read the location query first on a recorded entry", async () => {
+
+			history.replaceState(null, "", `${route}?~label=%22query%22`);
+			sessionStorage.setItem("entry#query", "");
+
+			expect(mount()()[0]).toEqual({ "~label": "query" });
+
+		});
+
 		it("should read empty criteria on an entry recorded with none, whatever the session holds for the route", async () => {
 
 			sessionStorage.setItem("entry#query", "");
@@ -216,21 +275,23 @@ describe("useQuery()", () => {
 
 		});
 
-		it("should read the location query first on a recorded entry", async () => {
-
-			history.replaceState(null, "", `${route}?~label=%22query%22`);
-			sessionStorage.setItem("entry#query", "");
-
-			expect(mount()()[0]).toEqual({ "~label": "query" });
-
-		});
-
 		it("should read the criteria last written for the route on an entry not recorded yet", async () => {
 
 			sessionStorage.setItem("other#query", "");
 			sessionStorage.setItem(key, "~label=%22session%22");
 
 			expect(mount()()[0]).toEqual({ "~label": "session" });
+
+		});
+
+		it("should keep the empty criteria of an explicit empty query in the session, under the entry", async () => {
+
+			history.replaceState(null, "", `${route}?`);
+			sessionStorage.setItem("entry#query", "~label=%22entry%22");
+
+			mount();
+
+			expect(sessionStorage.getItem("entry#query")).toBe("");
 
 		});
 

@@ -10,6 +10,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.15.0](https://github.com/grafctory/tile/compare/v0.14.0...HEAD)
 
+### Changed
+
+- **Breaking**: `@grafctory/tile` `useQuery` reads a location carrying a bare `?` as empty criteria, whatever the
+  session holds, so a link to `/route/?` opens the catalogue unfiltered and the criteria stay cleared for the session;
+  such links previously restored the criteria last set on the route
+
 ## [0.14.0](https://github.com/grafctory/tile/compare/v0.13.0...v0.14.0) - 2026-12-04
 
 ### Changed

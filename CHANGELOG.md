@@ -10,6 +10,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.15.0](https://github.com/grafctory/tile/compare/v0.14.0...HEAD)
 
+### Added
+
+- `@grafctory/tile` `useStore` offers the Keep `mutate()` operation, changing some members of a resource while keeping
+  the others as stored
+
 ### Changed
 
 - **Breaking**: `@grafctory/tile` `useQuery` reads a location carrying a bare `?` as empty criteria, whatever the

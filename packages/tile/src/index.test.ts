@@ -164,6 +164,17 @@ describe("useStore()", () => {
 
 	});
 
+	it("should forward partial updates to the store offered by the enclosing context", async () => {
+
+		const mutate = vi.fn(async () => entry);
+		const request = { entry, shape, state: { label: "updated" } };
+
+		await expect(offered(backend({ mutate })).mutate(request)).resolves.toBe(entry);
+
+		expect(mutate).toHaveBeenCalledWith(request);
+
+	});
+
 	it("should retrieve under the reader's languages, their primary tags and the undetermined tag", async () => {
 
 		vi.stubGlobal("navigator", { languages: ["it-IT", "en"] });

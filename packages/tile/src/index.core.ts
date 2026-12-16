@@ -389,6 +389,7 @@ export function localise(store: Store, locale: readonly Tag[]): Store {
 
 			create: request => target.create(request),
 			update: request => target.update(request),
+			mutate: request => target.mutate(request),
 			delete: request => target.delete(request),
 			insert: request => target.insert(request),
 			remove: request => target.remove(request)

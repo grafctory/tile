@@ -40,9 +40,9 @@ export function Resource() {
 	return <>
 
 		<p>A component bound to a resource with <code>useResource</code> renders what the store holds and writes changes
-			back through it, with no exchange of its own: feature the category in either widget and watch both follow, as
-			the store signals the change to every binding. A missing resource lands in the error case, with the way to
-			retry.</p>
+			back through it, with no exchange of its own. A change states only the members it touches, so the widget
+			reads no more than it shows. Feature the category in either widget and watch both follow, as the store
+			signals the change to every binding. A missing resource lands in the error case, with the way to retry.</p>
 
 		<div class="samples">
 
@@ -82,16 +82,8 @@ function Item({
 		entry,
 		shape: Category,
 		model: {
-			id: {},
-			created: {},
 			label: { "*": {} },
-			comment: { "*": {} },
-			featured: {},
-			code: {},
-			title: { "*": {} },
-			description: { "*": {} },
-			broader: {},
-			upper: {}
+			featured: {}
 		}
 	});
 
@@ -99,13 +91,13 @@ function Item({
 
 		blank: () => <p>Loading…</p>,
 
-		ready: ({ state, update }) => <>
+		ready: ({ state, mutate }) => <>
 			<strong>{text.write(state.label)}</strong>
 			<p>{state.featured ? "Featured" : "Not featured"}</p>
 			<div class="controls">
 				<Button
 					label={state.featured ? "Unfeature" : "Feature"}
-					onClick={() => void update({ ...state, featured: !state.featured })}
+					onClick={() => void mutate({ featured: !state.featured })}
 				/>
 			</div>
 		</>,

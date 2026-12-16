@@ -17,13 +17,12 @@
 import { reference } from "@grafctory/blue/reference";
 import { id, multiple, optional, required, resource as shaped, type ResourceShape } from "@grafctory/blue/resource";
 import { string } from "@grafctory/blue/string";
-import { Conflict, NotFound } from "@grafctory/http";
+import { NotFound } from "@grafctory/http";
 import type { Store as Backend, StoreObserver } from "@grafctory/keep";
-import type { Items } from "@grafctory/blue/value";
 import type { Template } from "@grafctory/qest/model";
 import { createElement, render } from "preact";
 import { act } from "preact/test-utils";
-import { afterEach, beforeEach, describe, expect, expectTypeOf, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createLatch, resolveTarget } from "./index.core.js";
 import { Store, useStore } from "./index.js";
@@ -42,7 +41,13 @@ const Event = shaped({ id: id(), label: required(string()), university: optional
 const Calendar = shaped({ id: id(), events: multiple(reference(Event)) });
 
 
-type Binding = ReturnType<typeof useResource<typeof shape, typeof model>>;
+/**
+ * The Node process, reduced to unhandled rejection events: the package compiles without the Node type definitions.
+ */
+declare const process: {
+	on(event: "unhandledRejection", listener: (reason: unknown) => void): void
+	off(event: "unhandledRejection", listener: (reason: unknown) => void): void
+};
 
 
 function backend(overrides: { readonly [K in keyof Backend]?: unknown }): Backend {
@@ -51,40 +56,6 @@ function backend(overrides: { readonly [K in keyof Backend]?: unknown }): Backen
 		observe: () => () => {},
 		...overrides
 	} as Backend; // ;(cast) test mock: only the members the hook calls are provided
-}
-
-function mount(store: Backend, target: string = entry): () => Binding {
-
-	const seen = vi.fn<(binding: Binding) => void>();
-
-	function Probe() {
-
-		const binding = useResource({ entry: target, shape, model });
-
-		seen(binding);
-
-		return createElement("output", {}, binding({
-			blank: "blank",
-			ready: ({ state }) => `ready ${JSON.stringify(state)}`,
-			error: ({ state }) => `error ${state.status}`
-		}));
-
-	}
-
-	act(() => render(createElement(Store, {
-		factory: () => store,
-		children: createElement(Probe, {})
-	}), document.body));
-
-	return () => seen.mock.lastCall![0]; // test harness: Probe has rendered at least once
-}
-
-function text(): string {
-	return document.body.textContent ?? "";
-}
-
-async function settled(expected: string): Promise<void> {
-	await vi.waitFor(() => expect(text()).toBe(expected));
 }
 
 function orphan(hook: () => unknown): () => void {
@@ -98,31 +69,12 @@ function orphan(hook: () => unknown): () => void {
 	}
 
 	return () => act(() => render(createElement(Probe, {}), document.body));
+
 }
 
 
-/**
- * The Node process, reduced to unhandled rejection events: the package compiles without the Node type definitions.
- */
-declare const process: {
-	on(event: "unhandledRejection", listener: (reason: unknown) => void): void
-	off(event: "unhandledRejection", listener: (reason: unknown) => void): void
-};
-
-/**
- * Collects the rejections nobody handled, as the page would take them up.
- */
-const unhandled = vi.fn<(reason: unknown) => void>();
-
-
-beforeEach(async () => {
-	process.on("unhandledRejection", unhandled);
-});
-
 afterEach(async () => {
 	act(() => render(null, document.body));
-	process.off("unhandledRejection", unhandled);
-	unhandled.mockClear();
 	vi.unstubAllGlobals();
 });
 
@@ -150,6 +102,7 @@ describe("useStore()", () => {
 		}), document.body));
 
 		return seen.mock.lastCall![0]; // test harness: Probe has rendered at least once
+
 	}
 
 
@@ -217,6 +170,68 @@ describe("useStore()", () => {
 });
 
 describe("useResource()", () => {
+
+	type Binding = ReturnType<typeof useResource<typeof shape, typeof model>>;
+
+
+	/**
+	 * Collects the rejections nobody handled, as the page would take them up.
+	 */
+	const unhandled = vi.fn<(reason: unknown) => void>();
+
+
+	function mount(store: Backend, target: string = entry): () => Binding {
+
+		const seen = vi.fn<(binding: Binding) => void>();
+
+		function Probe() {
+
+			const binding = useResource({ entry: target, shape, model });
+
+			seen(binding);
+
+			return createElement("output", {}, binding({
+				blank: "blank",
+				ready: ({ state }) => `ready ${JSON.stringify(state)}`,
+				error: ({ state }) => `error ${state.status}`
+			}));
+
+		}
+
+		act(() => render(createElement(Store, {
+			factory: () => store,
+			children: createElement(Probe, {})
+		}), document.body));
+
+		return () => seen.mock.lastCall![0]; // test harness: Probe has rendered at least once
+
+	}
+
+	function text(): string {
+		return document.body.textContent ?? "";
+	}
+
+	async function settled(expected: string): Promise<void> {
+		await vi.waitFor(() => expect(text()).toBe(expected));
+	}
+
+	/**
+	 * Waits for the task to end, as an unhandled rejection is only detected then.
+	 */
+	async function drained(): Promise<void> {
+		await new Promise(resolve => setTimeout(resolve));
+	}
+
+
+	beforeEach(async () => {
+		process.on("unhandledRejection", unhandled);
+	});
+
+	afterEach(async () => {
+		process.off("unhandledRejection", unhandled);
+		unhandled.mockClear();
+	});
+
 
 	it("should throw outside a store context", async () => {
 		expect(orphan(() => useResource({ entry, shape, model }))).toThrow("missing <Store> context");
@@ -297,21 +312,12 @@ describe("useResource()", () => {
 
 		});
 
-		it("should move to error on a failed retrieval", async () => {
-
-			mount(backend({ lookup: async () => { throw { status: 503, title: "Service Unavailable" }; } }));
-
-			await settled("error 503");
-
-		});
-
-		it("should report a failed retrieval through the binding only", async () => {
+		it("should move to error on a failed retrieval, reporting it through the binding only", async () => {
 
 			mount(backend({ lookup: async () => { throw { status: 503 }; } }));
 
 			await settled("error 503");
-
-			await new Promise(resolve => setTimeout(resolve)); // an unhandled rejection is detected once the task ends
+			await drained();
 
 			expect(unhandled).not.toHaveBeenCalled();
 
@@ -462,7 +468,7 @@ describe("useResource()", () => {
 
 		});
 
-		it("should move to error on a failed refresh", async () => {
+		it("should move to error on a failed refresh, reporting it through the binding only", async () => {
 
 			const lookup = vi.fn().mockResolvedValueOnce(resource).mockRejectedValue({ status: 503 });
 			const observe = vi.fn((_observer: StoreObserver) => () => {});
@@ -474,23 +480,7 @@ describe("useResource()", () => {
 			await act(async () => observe.mock.calls.forEach(([observer]) => observer({ [entry]: true })));
 
 			await settled("error 503");
-
-		});
-
-		it("should report a failed refresh through the binding only", async () => {
-
-			const lookup = vi.fn().mockResolvedValueOnce(resource).mockRejectedValue({ status: 503 });
-			const observe = vi.fn((_observer: StoreObserver) => () => {});
-
-			mount(backend({ lookup, observe }));
-
-			await settled(`ready ${JSON.stringify(resource)}`);
-
-			await act(async () => observe.mock.calls.forEach(([observer]) => observer({ [entry]: true })));
-
-			await settled("error 503");
-
-			await new Promise(resolve => setTimeout(resolve)); // an unhandled rejection is detected once the task ends
+			await drained();
 
 			expect(unhandled).not.toHaveBeenCalled();
 
@@ -540,7 +530,7 @@ describe("useResource()", () => {
 
 		});
 
-		it("should reject on a failed write, moving to error", async () => {
+		it("should reject on a failed write, moving to error and leaving the failure to the caller", async () => {
 
 			const binding = mount(backend({ update: async () => { throw { status: 422 }; } }));
 
@@ -549,20 +539,54 @@ describe("useResource()", () => {
 			await expect(binding()({ ready: ({ update }) => update(resource) })).rejects.toMatchObject({ status: 422 });
 
 			await settled("error 422");
+			await drained();
+
+			expect(unhandled).not.toHaveBeenCalled();
 
 		});
 
-		it("should leave a failed write to the caller", async () => {
+	});
 
-			const binding = mount(backend({ update: async () => { throw { status: 422 }; } }));
+	describe("mutate()", () => {
+
+		const patch = { label: "changed", comment: null };
+
+		it("should write the change to the store, resolving to its entry", async () => {
+
+			const mutate = vi.fn(async () => entry);
+
+			const binding = mount(backend({ mutate }));
 
 			await settled(`ready ${JSON.stringify(resource)}`);
 
-			await expect(binding()({ ready: ({ update }) => update(resource) })).rejects.toMatchObject({ status: 422 });
+			await expect(binding()({ ready: ({ mutate }) => mutate(patch) })).resolves.toBe(entry);
+
+			expect(mutate).toHaveBeenCalledWith({ entry, shape, state: patch });
+
+		});
+
+		it("should reject on a missing resource, moving to error", async () => {
+
+			const binding = mount(backend({ mutate: async () => undefined }));
+
+			await settled(`ready ${JSON.stringify(resource)}`);
+
+			await expect(binding()({ ready: ({ mutate }) => mutate(patch) })).rejects.toMatchObject({ status: NotFound });
+
+			await settled(`error ${NotFound}`);
+
+		});
+
+		it("should reject on a failed write, moving to error and leaving the failure to the caller", async () => {
+
+			const binding = mount(backend({ mutate: async () => { throw { status: 422 }; } }));
+
+			await settled(`ready ${JSON.stringify(resource)}`);
+
+			await expect(binding()({ ready: ({ mutate }) => mutate(patch) })).rejects.toMatchObject({ status: 422 });
 
 			await settled("error 422");
-
-			await new Promise(resolve => setTimeout(resolve)); // an unhandled rejection is detected once the task ends
+			await drained();
 
 			expect(unhandled).not.toHaveBeenCalled();
 
@@ -599,7 +623,7 @@ describe("useResource()", () => {
 
 		});
 
-		it("should reject on a failed removal, moving to error", async () => {
+		it("should reject on a failed removal, moving to error and leaving the failure to the caller", async () => {
 
 			const binding = mount(backend({ delete: async () => { throw { status: 409 }; } }));
 
@@ -608,6 +632,9 @@ describe("useResource()", () => {
 			await expect(binding()({ ready: ({ delete: remove }) => remove() })).rejects.toMatchObject({ status: 409 });
 
 			await settled("error 409");
+			await drained();
+
+			expect(unhandled).not.toHaveBeenCalled();
 
 		});
 
@@ -644,7 +671,7 @@ describe("useResource()", () => {
 
 		});
 
-		it("should reject on a failed retrieval, moving to error", async () => {
+		it("should reject on a failed retrieval, moving to error and leaving the failure to the caller", async () => {
 
 			const lookup = vi.fn().mockResolvedValueOnce(undefined).mockRejectedValue({ status: 503 });
 
@@ -655,30 +682,9 @@ describe("useResource()", () => {
 			await expect(binding()({ error: ({ reload }) => reload() })).rejects.toMatchObject({ status: 503 });
 
 			await settled("error 503");
+			await drained();
 
-		});
-
-	});
-
-});
-
-describe("createLatch()", () => {
-
-	it("should start not tripped", async () => {
-		expect(createLatch().tripped).toBe(false);
-	});
-
-	describe("trip()", () => {
-
-		it("should trip the latch", async () => {
-			expect(createLatch().trip().tripped).toBe(true);
-		});
-
-		it("should leave a tripped latch as it stands", async () => {
-
-			const latch = createLatch().trip();
-
-			expect(latch.trip()).toBe(latch);
+			expect(unhandled).not.toHaveBeenCalled();
 
 		});
 
@@ -764,6 +770,30 @@ describe("resolveTarget()", () => {
 		it("should keep the values of criteria other than option sets", async () => {
 			expect(resolved({ "~label": "/universities", ">=label": "/2020" }))
 				.toEqual({ "~label": "/universities", ">=label": "/2020" });
+		});
+
+	});
+
+});
+
+describe("createLatch()", () => {
+
+	it("should start not tripped", async () => {
+		expect(createLatch().tripped).toBe(false);
+	});
+
+	describe("trip()", () => {
+
+		it("should trip the latch", async () => {
+			expect(createLatch().trip().tripped).toBe(true);
+		});
+
+		it("should leave a tripped latch as it stands", async () => {
+
+			const latch = createLatch().trip();
+
+			expect(latch.trip()).toBe(latch);
+
 		});
 
 	});

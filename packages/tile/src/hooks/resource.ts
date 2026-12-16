@@ -24,7 +24,7 @@
  */
 
 import type { ResourceShape } from "@grafctory/blue/resource";
-import type { Draft, Match, Model } from "@grafctory/blue/value";
+import type { Delta, Draft, Match, Model } from "@grafctory/blue/value";
 import type { Lazy } from "@grafctory/core";
 import { createRelay, type Relay } from "@grafctory/core/relay";
 import { getIRIParent, type IRI } from "@grafctory/core/resource";
@@ -60,6 +60,9 @@ export type ResourceCases<S extends Lazy<ResourceShape>, T extends Model<S, T>> 
 		/**
 		 * Replaces the resource in the store.
 		 *
+		 * Every member the shape declares is written: a member the replacement leaves out is cleared, whether or not
+		 * the template read it, so changing a few members is left to `mutate`.
+		 *
 		 * @param state The complete replacement state of the resource
 		 *
 		 * @returns A promise resolving to the absolute identifier of the updated resource once the store has handled
@@ -67,6 +70,20 @@ export type ResourceCases<S extends Lazy<ResourceShape>, T extends Model<S, T>> 
 		 *     the binding moves to `error` with, if the resource is missing or the write fails
 		 */
 		update(state: Draft<S>): Promise<Reference>
+
+		/**
+		 * Changes some members of the resource in the store.
+		 *
+		 * A member the change states replaces the stored one, a member set to `null` is cleared, and a member it leaves
+		 * out is kept as stored, so a widget writes back only what it edits, whatever the template read.
+		 *
+		 * @param state The members to change
+		 *
+		 * @returns A promise resolving to the absolute identifier of the changed resource once the store has handled
+		 *     the write, the binding following the change as the store signals it; rejects with the {@link Problem}
+		 *     the binding moves to `error` with, if the resource is missing or the write fails
+		 */
+		mutate(state: Delta<S>): Promise<Reference>
 
 		/**
 		 * Removes the resource from the store.
@@ -185,6 +202,7 @@ export function useResource<S extends Lazy<ResourceShape>, T extends Model<S, T>
 		modify: settle => ({
 
 			update: (state: Draft<S>) => settle(store.update({ entry, shape, state })),
+			mutate: (state: Delta<S>) => settle(store.mutate({ entry, shape, state })),
 
 			delete: () => settle(store.delete({ entry, shape })).then(() =>
 				getIRIParent(entry) ?? entry // the root is its own collection

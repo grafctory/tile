@@ -14,6 +14,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `@grafctory/tile` `useStore` offers the Keep `mutate()` operation, changing some members of a resource while keeping
   the others as stored
+- `@grafctory/tile` `useResource` offers `mutate()` beside `update()`, so a widget writes back only the members it
+  edits, whatever its template read, as in `mutate({ featured: true })`
 
 ### Changed
 

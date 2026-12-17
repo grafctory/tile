@@ -10,6 +10,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased](https://github.com/grafctory/tile/compare/v0.14.0...HEAD)
 
+### Security
+
+- Upgrade the specimen `vite` development dependency to `^8.4.4`, fixing GHSA-p4f5-76q4-ffq7 in the specimen
+  tooling; published packages are not affected
+
 ## [0.14.0](https://github.com/grafctory/tile/compare/v0.13.0...v0.14.0) - 2026-12-04
 
 ### Changed

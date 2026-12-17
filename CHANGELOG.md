@@ -19,6 +19,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- **Breaking**: Upgrade `@grafctory/blue` to `^0.18.0`, `@grafctory/clay` to `^0.10.0`, `@grafctory/core` to `^0.16.0`,
+  `@grafctory/http` to `^0.10.0`, `@grafctory/keep` and `@grafctory/keep-rest` to `^0.18.0` and `@grafctory/qest` to
+  `^0.17.0`; projects using Blue, Clay, Core, HTTP, Keep or QEST alongside these packages raise their own dependencies
+  to match, so that every package shares a single copy of each of them
 - **Breaking**: `@grafctory/tile` `useQuery` reads a location carrying a bare `?` as empty criteria, whatever the
   session holds, so a link to `/route/?` opens the catalogue unfiltered and the criteria stay cleared for the session;
   such links previously restored the criteria last set on the route

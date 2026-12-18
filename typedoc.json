@@ -8,15 +8,43 @@
   "readme": "README.md",
   "hostedBaseUrl": "https://grafctory.github.io/tile/",
   "useFirstParagraphOfCommentAsSummary": true,
-  "favicon": "https://www.metreeca.com/200.svg",
-  "sourceLinkExternal": true,
-  "markdownLinkExternal": true,
+  "highlightLanguages": [
+    "shell",
+    "typescript",
+    "tsx",
+    "css",
+    "html"
+  ],
   "externalSymbolLinkMappings": {
     "global": {
       "Error": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error",
       "RangeError": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RangeError",
       "SyntaxError": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError",
       "TypeError": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError"
+    },
+    "typescript": {
+      "Date": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date",
+      "EventTarget": "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget",
+      "FocusEvent": "https://developer.mozilla.org/en-US/docs/Web/API/FocusEvent",
+      "HTMLElement": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement",
+      "Intl.LocalesArgument": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument",
+      "Promise": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+      "RequestInfo": "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch#resource",
+      "RequestInit": "https://developer.mozilla.org/en-US/docs/Web/API/RequestInit",
+      "Response": "https://developer.mozilla.org/en-US/docs/Web/API/Response",
+      "SVGElement": "https://developer.mozilla.org/en-US/docs/Web/API/SVGElement",
+      "URL": "https://developer.mozilla.org/en-US/docs/Web/API/URL"
+    },
+    "@grafctory/blue": {
+      "Delta": "https://grafctory.github.io/blue/types/value.Delta.html",
+      "Draft": "https://grafctory.github.io/blue/types/value.Draft.html",
+      "Items": "https://grafctory.github.io/blue/types/value.Items.html",
+      "Match": "https://grafctory.github.io/blue/types/value.Match.html",
+      "Model": "https://grafctory.github.io/blue/types/value.Model.html",
+      "ResourceShape": "https://grafctory.github.io/blue/types/resource.ResourceShape.html",
+      "Shape": "https://grafctory.github.io/blue/types/value.Shape.html",
+      "Slice": "https://grafctory.github.io/blue/types/value.Slice.html",
+      "State": "https://grafctory.github.io/blue/types/value.State.html"
     },
     "@grafctory/clay": {
       "*": "https://grafctory.github.io/clay/"
@@ -27,26 +55,32 @@
     "@grafctory/http": {
       "*": "https://grafctory.github.io/http/"
     },
+    "@grafctory/qest": {
+      "Criteria": "https://grafctory.github.io/qest/types/model.Criteria.html",
+      "Dictionary": "https://grafctory.github.io/qest/types/state.Dictionary.html",
+      "Expression": "https://grafctory.github.io/qest/types/model.Expression.html",
+      "Literal": "https://grafctory.github.io/qest/types/state.Literal.html",
+      "Option": "https://grafctory.github.io/qest/types/model.Option.html",
+      "Order": "https://grafctory.github.io/qest/types/model.Order.html",
+      "Reference": "https://grafctory.github.io/qest/types/state.Reference.html",
+      "Resource": "https://grafctory.github.io/qest/types/state.Resource.html"
+    },
     "preact": {
       "*": "https://preactjs.com/guide/v10/api-reference/"
     }
   },
+  "favicon": "https://www.metreeca.com/200.svg",
+  "sourceLinkExternal": true,
+  "markdownLinkExternal": true,
   "navigationLinks": {
     "GitHub": "https://github.com/grafctory/tile"
   },
   "githubPages": false,
   "hideGenerator": true,
-  "customFooterHtml": "<a href='https://www.metreeca.com/' style='display: flex; align-items: center; gap: 0.25em'><img src='https://www.metreeca.com/200.svg' alt='Metreeca' style='width: 1.25em; height: 1.25em;'/><span>Copyright \u00a9 2023-2026 Metreeca \u00b7 Grafctory\u2122 is a trademark of Metreeca srl</span></a>",
+  "customFooterHtml": "<a href='https://www.metreeca.com/' style='display: flex; align-items: center; gap: 0.25em'><img src='https://www.metreeca.com/200.svg' alt='Metreeca' style='width: 1.25em; height: 1.25em;'/><span>Copyright © 2023-2026 Metreeca · Grafctory™ is a trademark of Metreeca srl</span></a>",
   "headings": {
     "readme": false
   },
-  "highlightLanguages": [
-    "shell",
-    "typescript",
-    "tsx",
-    "css",
-    "html"
-  ],
   "packageOptions": {
     "entryPoints": [
       "src/**/*.{ts,tsx}"
@@ -59,8 +93,8 @@
       "**/*.test-d.ts"
     ],
     "tsconfig": "./tsconfig.build.json",
-    "excludeExternals": true,
     "includeVersion": true,
+    "excludeExternals": true,
     "sortEntryPoints": false,
     "sort": [
       "source-order"

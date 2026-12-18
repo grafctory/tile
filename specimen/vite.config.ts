@@ -16,47 +16,43 @@
 
 import { symlinks } from "@grafctory/rack/vite";
 import preact from "@preact/preset-vite";
-import { resolve } from "path";
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import pkg from "./package.json" with { type: "json" };
 
 
 export default defineConfig(() => ({ // https://vite.dev/config/
 
-    root: resolve("src"),
-    base: "./",
+	root: resolve("src"),
+	base: "./",
 
-    define: {
-        VERSION: JSON.stringify(pkg.version)
-    },
+	define: {
+		VERSION: JSON.stringify(pkg.version)
+	},
 
-    plugins: [
-        symlinks({ conditions: "@grafctory/source" }), // workspace packages from their sources
-        preact()
-    ],
+	plugins: [
+		symlinks({ conditions: "@grafctory/source" }), // workspace packages from their sources
+		preact()
+	],
 
-    optimizeDeps: {
-        exclude: ["oxigraph"] // loads its WebAssembly module from beside its own script, which pre-bundling moves
-    },
+	optimizeDeps: {
+		exclude: ["oxigraph"] // loads its WebAssembly module from beside its own script, which pre-bundling moves
+	},
 
-    build: {
+	build: {
 
-        outDir: resolve("dist"),
-        assetsDir: ".",
-        emptyOutDir: true,
+		outDir: resolve("dist"),
+		assetsDir: ".",
+		emptyOutDir: true,
 
-        cssTarget: "esnext", // keeps light-dark() tokens intact, lowered fallbacks being invalid in @property values
+		cssTarget: "esnext" // keeps light-dark() tokens intact, lowered fallbacks being invalid in @property values
 
-        rollupOptions: {
-            output: { manualChunks: undefined } // no vendor chunks
-        }
+	},
 
-    },
-
-    resolve: {
-        alias: [
-            { find: /^@grafctory\/specimen\/(.*)$/, replacement: resolve("src", "$1") }
-        ]
-    }
+	resolve: {
+		alias: [
+			{ find: /^@grafctory\/specimen\/(.*)$/, replacement: resolve("src", "$1") }
+		]
+	}
 
 }));

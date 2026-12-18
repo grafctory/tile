@@ -58,7 +58,7 @@
   "scripts": {
     "clean": "ush rm dist docs node_modules '*.tsbuildinfo'",
     "build": "tsc -b tsconfig.build.json",
-    "check": "npx vitest --config ../../vitest.config.ts --root . --typecheck --passWithNoTests --environment happy-dom run"
+    "check": "npx vitest --config ../../vitest.config.ts --root . --typecheck --environment happy-dom run"
   },
   "dependencies": {
     "@grafctory/blue": "^0.18.0",
@@ -71,9 +71,8 @@
   "devDependencies": {
     "@grafctory/clay": "^0.10.0",
     "happy-dom": "^21.0.4",
-    "preact": "^10.29.8",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@grafctory/clay": "^0.10.0",

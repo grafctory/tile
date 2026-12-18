@@ -1,4 +1,6 @@
 {
+  "private": true,
+  "name": "tile-specimen",
   "version": "0.1.0",
   "type": "module",
   "engines": {
@@ -36,6 +38,5 @@
   },
   "allowScripts": {
     "fsevents@2.3.3": true
-  },
-  "private": true
+  }
 }

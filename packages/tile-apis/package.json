@@ -1,4 +1,5 @@
 {
+  "private": true,
   "name": "@grafctory/tile-apis",
   "version": "0.15.0",
   "description": "Preact API documentation widgets for @grafctory/tile.",
@@ -45,16 +46,13 @@
   "scripts": {
     "clean": "ush rm dist docs node_modules '*.tsbuildinfo'",
     "build": "tsc -b tsconfig.build.json",
-    "check": "npx vitest --config ../../vitest.config.ts --root . --typecheck --passWithNoTests run"
+    "check": "npx vitest --config ../../vitest.config.ts --root . --typecheck run"
   },
   "devDependencies": {
-    "preact": "^10.29.8",
     "typescript": "^6.0.3",
-    "vite": "^8.4.4",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "preact": "^10.27.2"
-  },
-  "private": true
+  }
 }

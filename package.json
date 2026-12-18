@@ -18,7 +18,7 @@
   "devDependencies": {
     "@grafctory/rack": "^0.8.3",
     "typedoc": "^0.28.20",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "fsevents@2.3.3": true

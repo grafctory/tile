@@ -1,13 +1,5 @@
 {
   "compilerOptions": {
-    "paths": {
-      "@grafctory/specimen/*": [
-        "./src/*"
-      ]
-    },
-    "customConditions": [
-      "@grafctory/source"
-    ],
     "noEmit": true,
     "strict": true,
     "target": "ES2022",
@@ -21,7 +13,15 @@
     "jsx": "react-jsx",
     "jsxImportSource": "preact",
     "isolatedModules": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "paths": {
+      "@grafctory/specimen/*": [
+        "./src/*"
+      ]
+    },
+    "customConditions": [
+      "@grafctory/source"
+    ]
   },
   "include": [
     "src",

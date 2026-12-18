@@ -70,7 +70,6 @@
     "@grafctory/qest": "^0.17.0"
   },
   "devDependencies": {
-    "@grafctory/clay": "^0.10.0",
     "happy-dom": "^21.0.4",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

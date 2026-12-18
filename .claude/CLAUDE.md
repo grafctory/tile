@@ -29,8 +29,9 @@ restates them.
 
 # References
 
-- [Preact](https://preactjs.com/guide/v10/getting-started) - Fast 3kB alternative to React with the same API, the
+- [preact](https://preactjs.com/guide/v10/getting-started) - Fast 3kB alternative to React with the same API, the
   rendering layer every binding package renders with and takes as a peer dependency
+  ([GitHub](https://github.com/preactjs/preact))
 - [@grafctory/core](https://github.com/grafctory/core) - Core utilities and shared types, providing the state primitives
   the headless components are built on
 - [@grafctory/clay](https://github.com/grafctory/clay) - Minimalist UI toolkit for Preact, providing the fetch,
@@ -47,6 +48,13 @@ restates them.
   server counterpart this layer talks to
 - [@grafctory/skin](https://github.com/grafctory/skin) - Essential design tokens and styles, providing the token contract
   and the stylesheet every component sheet reads from
+- [lucide-preact](https://lucide.dev/guide/packages/lucide-preact) - icon set the widgets and the specimen draw from
+  ([GitHub](https://github.com/lucide-icons/lucide/tree/HEAD/packages/lucide-preact))
+- [happy-dom](https://github.com/capricorn86/happy-dom) - browser environment the component tests run in
+- [@preact/preset-vite](https://github.com/preactjs/preset-vite) - Vite preset compiling the specimen's Preact
+  components
+- [oxigraph](https://github.com/oxigraph/oxigraph/blob/main/js/README.md) - in-browser SPARQL store holding the
+  specimen's sample data ([GitHub](https://github.com/oxigraph/oxigraph/tree/HEAD/js))
 
 # NPM Scripts
 

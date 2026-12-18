@@ -6,6 +6,10 @@
   "workspaces": [
     "packages/*"
   ],
+  "engines": {
+    "node": ">=22.22.0",
+    "npm": ">=11.5.1"
+  },
   "scripts": {
     "clean": "npm run clean --workspaces && npm --prefix specimen run clean && ush rm dist docs node_modules",
     "prime": "npm ci",
